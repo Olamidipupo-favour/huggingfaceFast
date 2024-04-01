@@ -18,11 +18,21 @@ subprocess.run('pip install flash-attn --no-build-isolation', env={'FLASH_ATTENT
 
 DEVICE = torch.device("cuda")
 MODELS = {
-    "idefics2": Idefics2ForConditionalGeneration.from_pretrained(
+    "idefics2 lima 200": Idefics2ForConditionalGeneration.from_pretrained(
         "HuggingFaceM4/idefics2-tfrm-compatible",
         torch_dtype=torch.bfloat16,
         _attn_implementation="flash_attention_2",
         trust_remote_code=True,
+        token=os.environ["HF_AUTH_TOKEN"],
+        revision="11794e2ae02dbf1c55d0ebd92c28e5b0b604cf5f",
+    ).to(DEVICE),
+    "idefics2 sft 12600": Idefics2ForConditionalGeneration.from_pretrained(
+        "HuggingFaceM4/idefics2-tfrm-compatible",
+        torch_dtype=torch.bfloat16,
+        _attn_implementation="flash_attention_2",
+        trust_remote_code=True,
+        token=os.environ["HF_AUTH_TOKEN"],
+        revision="86f134822798266d0d8db049cc6458c625e32344",
     ).to(DEVICE),
 }
 PROCESSOR = AutoProcessor.from_pretrained(
